@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaspi қолдау</title>
+    <title>Парақшаны қолдау</title>
 
     <style>
         :root {
-            --kaspi-red: #f14635;
-            --kaspi-grey: #8e95a0;
-            --kaspi-bg: #eef1f4;
+            --main-red: #f14635;
+            --main-grey: #8e95a0;
+            --main-bg: #eef1f4;
         }
 
         * {
@@ -20,32 +20,52 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: var(--kaspi-bg);
+            background: var(--main-bg);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        .kaspi-card {
+        .support-card {
             width: 100%;
             max-width: 360px;
             background: #fff;
             border-radius: 18px;
-            padding: 24px;
+            overflow: hidden;
             box-shadow: 0 6px 16px rgba(0,0,0,0.06);
             text-align: center;
         }
 
-        .kaspi-logo {
-            display: inline-block;
-            background: var(--kaspi-red);
+        .header {
+            position: relative;
+            height: 150px;
+            background-image: url("bg.jpeg"); /* твоя картинка */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+        }
+
+        .nickname {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
             color: #fff;
+            font-size: 22px;
             font-weight: 700;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 18px;
-            margin-bottom: 18px;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .content {
+            padding: 24px;
         }
 
         h1 {
@@ -56,7 +76,7 @@
 
         .desc {
             font-size: 14px;
-            color: var(--kaspi-grey);
+            color: var(--main-grey);
             line-height: 1.5;
             margin-bottom: 22px;
         }
@@ -69,7 +89,6 @@
             padding: 16px;
             text-align: left;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
         .transfer-box:active {
@@ -78,7 +97,7 @@
 
         .label {
             font-size: 12px;
-            color: var(--kaspi-grey);
+            color: var(--main-grey);
             margin-bottom: 6px;
             display: block;
         }
@@ -87,15 +106,7 @@
             font-size: 22px;
             font-weight: 600;
             color: #000;
-            letter-spacing: 0.3px;
-        }
-
-        .copy-hint {
-            font-size: 11px;
-            color: var(--kaspi-red);
-            margin-top: 8px;
-            display: block;
-            font-weight: 500;
+            letter-spacing: 1px;
         }
 
         .success-overlay {
@@ -111,29 +122,23 @@
             font-size: 15px;
         }
 
-        .kaspi-btn {
+        .primary-btn {
             margin-top: 22px;
             width: 100%;
             border: none;
             border-radius: 10px;
             padding: 14px;
-            background: var(--kaspi-red);
+            background: var(--main-red);
             color: #fff;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .kaspi-btn:active {
-            opacity: 0.9;
         }
 
         .footer {
             margin-top: 18px;
             font-size: 13px;
             color: #555;
-            line-height: 1.4;
         }
 
         .note {
@@ -145,52 +150,61 @@
 </head>
 <body>
 
-<div class="kaspi-card">
+<div class="support-card">
 
-    <div class="kaspi-logo">Kaspi.kz</div>
+    <div class="header">
+        <div class="nickname">qazaqq65</div>
+    </div>
 
-    <h1>Авторды қолдау</h1>
-    <p class="desc">
-        Қолдауыңыз жаңа контент жасауға үлкен мотивация береді ✨
-    </p>
+    <div class="content">
+        <h1>Парақшаны қолдау</h1>
 
-    <div class="transfer-box" onclick="copyNumber()">
-        <span class="label">Kaspi картасының нөмірі</span>
-        <span class="phone-number" id="phone">+7 700 000 00 00</span>
-        <span class="copy-hint">Нөмірді көшіру үшін басыңыз</span>
+        <p class="desc">
+            Қолдауыңыз жаңа бейне жасауға үлкен ынта береді ✨
+        </p>
 
-        <div class="success-overlay" id="overlay">
-            Көшірілді ✅
+        <div class="transfer-box" onclick="copyNumber()">
+            <span class="label">Kaspi картасының нөмірі</span>
+
+           
+            <span 
+                class="phone-number" 
+                id="phone"
+                data-number="4400430217582680"
+            >
+                4400 4302 1758 2680
+            </span>
+
+            <div class="success-overlay" id="overlay">
+                Көшірілді ✅
+            </div>
         </div>
-    </div>
 
-    <button class="kaspi-btn" onclick="copyNumber()">
-        Нөмірді көшіру
-    </button>
+        <button class="primary-btn" onclick="copyNumber()">
+            Нөмірді көшіру
+        </button>
 
-    <div class="footer">
-        Рақмет сізге ❤️<br>
-        Әрбір қолдау мен үшін маңызды
-    </div>
+        <div class="footer">
+            Әрбір қолдау біз үшін маңызды
+        </div>
 
-    <div class="note">
-       Бұл міндетті емес. Тек өз қалауыңызбен қолдай аласыз 🤍
+        <div class="note">
+            Бұл міндетті емес. Тек өз қалауыңызбен қолдай аласыз 🤍
+        </div>
     </div>
 
 </div>
 
 <script>
     function copyNumber() {
-        const phone = document.getElementById("phone").innerText;
+        const phoneEl = document.getElementById("phone");
+        const cleanNumber = phoneEl.dataset.number;
         const overlay = document.getElementById("overlay");
 
-        navigator.clipboard.writeText(phone).then(() => {
+        navigator.clipboard.writeText(cleanNumber).then(() => {
             if (navigator.vibrate) navigator.vibrate(40);
-
             overlay.style.display = "flex";
-            setTimeout(() => {
-                overlay.style.display = "none";
-            }, 1200);
+            setTimeout(() => overlay.style.display = "none", 1200);
         });
     }
 </script>
